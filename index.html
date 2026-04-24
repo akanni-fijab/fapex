@@ -1,375 +1,851 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fapex Nigeria Limited</title>
-    <style>
-        /* CSS STYLES */
-        :root {
-            --primary-blue: #0088cc;
-            --dark-blue: #0a2342;
-            --light-bg: #fdfdfd;
-            --text-dark: #333;
-            --text-grey: #666;
-            --yellow: #fdeb5d;
-            --green: #28a745;
-        }
-        
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { color: var(--text-dark); line-height: 1.7; background-color: #ffffff; }
-        
-        /* HEADER */
-        header {
-            background: white;
-            padding: 20px 40px;
-            display: flex;
-            align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-        .logo { display: flex; align-items: center; text-decoration: none; }
-        .logo img { max-height: 45px; }
-        
-        /* HERO SECTION */
-        .hero {
-            position: relative;
-            background: url('img/dashboard1.png') center/cover no-repeat;
-            color: white;
-            padding: 120px 5%;
-            min-height: 70vh;
-            display: flex;
-            align-items: center;
-        }
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0, 0, 0, 0.6);
-            z-index: 1;
-        }
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 700px;
-        }
-        .hero h1 { font-size: 2.5rem; margin-bottom: 20px; font-weight: 600; }
-        .hero p { font-size: 1.05rem; margin-bottom: 30px; line-height: 1.8; color: #f0f0f0; }
-        .btn-blue {
-            background: var(--primary-blue);
-            color: white;
-            padding: 14px 30px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 1rem;
-            text-decoration: none;
-            display: inline-block;
-            font-weight: 500;
-        }
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Fapex Nigeria Limited</title>
+        <style>
+            /* CSS STYLES */
+            :root {
+                --primary-blue: #0088cc;
+                --dark-blue: #0a2342;
+                --light-bg: #fdfdfd;
+                --text-dark: #333;
+                --text-grey: #666;
+                --yellow: #fdeb5d;
+                --green: #28a745;
+            }
 
-        /* SECTION UTILS */
-        .section-title { text-align: center; margin-bottom: 50px; font-size: 2rem; font-weight: 600; color: #111; }
-        .container { max-width: 1200px; margin: 0 auto; padding: 80px 20px; }
-        .icon-img { max-width: 65px; height: auto; margin-bottom: 20px; }
-        
-        /* 4 COLUMN GRID (WHO WE WORK WITH) */
-        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px; }
-        .icon-card { text-align: left; }
-        .icon-card h3 { margin-bottom: 15px; font-size: 1.3rem; color: #111; }
-        .icon-card p { font-size: 0.95rem; color: var(--text-grey); }
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+                font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            }
+            body {
+                color: var(--text-dark);
+                line-height: 1.7;
+                background-color: #ffffff;
+            }
 
-        /* VISION / MISSION */
-        .vision-mission { display: flex; flex-wrap: wrap; gap: 30px; margin-top: 60px; }
-        .vm-box { flex: 1; min-width: 300px; padding: 50px 40px; border-radius: 4px; }
-        .vision-box { background-color: var(--yellow); }
-        .mission-box { background-color: #f4f6f8; }
-        .vm-box h2 { font-size: 2.2rem; margin-bottom: 25px; color: #111; }
-        .vm-box ul { padding-left: 20px; color: #222; }
-        .vm-box li { margin-bottom: 10px; font-size: 1.05rem; line-height: 1.8; }
+            /* HEADER */
+            header {
+                background: white;
+                padding: 20px 40px;
+                display: flex;
+                align-items: center;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+                position: sticky;
+                top: 0;
+                z-index: 1000;
+            }
+            .logo {
+                display: flex;
+                align-items: center;
+                text-decoration: none;
+            }
+            .logo img {
+                max-height: 45px;
+            }
 
-        /* CLIENT LOGOS */
-        .clients-section { text-align: center; padding: 40px 20px 80px 20px; }
-        .clients-section h3 { color: var(--green); margin-bottom: 40px; font-weight: 500; font-size: 1.1rem; }
-        .client-logos { display: flex; justify-content: center; gap: 50px; flex-wrap: wrap; align-items: center; }
-        .client-logos img { height: 70px; object-fit: contain; }
+            /* HERO SECTION */
+            .hero {
+                position: relative;
+                background: url("img/dashboard1.png") center/cover no-repeat;
+                color: white;
+                padding: 120px 5%;
+                min-height: 70vh;
+                display: flex;
+                align-items: center;
+            }
+            .hero::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.6);
+                z-index: 1;
+            }
+            .hero-content {
+                position: relative;
+                z-index: 2;
+                max-width: 700px;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+                margin-bottom: 20px;
+                font-weight: 600;
+            }
+            .hero p {
+                font-size: 1.05rem;
+                margin-bottom: 30px;
+                line-height: 1.8;
+                color: #f0f0f0;
+            }
+            .btn-blue {
+                background: var(--primary-blue);
+                color: white;
+                padding: 14px 30px;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+                font-size: 1rem;
+                text-decoration: none;
+                display: inline-block;
+                font-weight: 500;
+            }
 
-        /* PHILOSOPHY */
-        .philosophy-section { background: var(--light-bg); text-align: center; padding: 80px 20px; }
-        .philosophy-section h3 { color: var(--green); margin-bottom: 15px; font-weight: 500; font-size: 1.1rem; }
-        .philosophy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 40px; margin-top: 50px; max-width: 1200px; margin-left: auto; margin-right: auto; }
-        .phil-card { background: white; padding: 50px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); border-radius: 4px; text-align: center; border-top: 3px solid transparent; }
-        .phil-card .icon-img { max-width: 80px; }
-        .phil-card h3 { color: #111; margin-bottom: 20px; font-size: 1.4rem; }
-        .phil-card p { color: var(--text-grey); font-size: 0.95rem; }
+            /* SECTION UTILS */
+            .section-title {
+                text-align: center;
+                margin-bottom: 50px;
+                font-size: 2rem;
+                font-weight: 600;
+                color: #111;
+            }
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 80px 20px;
+            }
+            .icon-img {
+                max-width: 65px;
+                height: auto;
+                margin-bottom: 20px;
+            }
 
-        /* SERVICES GRID */
-        .services-section { text-align: center; background: white;}
-        .services-section h3 { color: var(--green); margin-bottom: 15px; font-weight: 500; font-size: 1.1rem; }
-        .services-section h2 { font-size: 2rem; color: #111; }
-        .services-section > p { margin-top: 20px; color: var(--text-grey); max-width: 800px; margin-left: auto; margin-right: auto; font-size: 0.95rem; }
-        
-        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; margin-top: 50px; }
-        .service-item { padding: 40px 20px; background: white; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); transition: 0.3s; }
-        .service-item:hover { box-shadow: 0 8px 25px rgba(0,0,0,0.08); transform: translateY(-5px); }
-        .service-item p { font-weight: 500; color: #222; font-size: 1.05rem; margin-top: 10px;}
+            /* 4 COLUMN GRID (WHO WE WORK WITH) */
+            .grid-4 {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+                gap: 40px;
+            }
+            .icon-card {
+                text-align: left;
+            }
+            .icon-card h3 {
+                margin-bottom: 15px;
+                font-size: 1.3rem;
+                color: #111;
+            }
+            .icon-card p {
+                font-size: 0.95rem;
+                color: var(--text-grey);
+            }
 
-        /* WHAT WE DO (IMAGE + TEXT) */
-        .what-we-do { display: flex; flex-wrap: wrap; }
-        .wwd-img { flex: 1; min-width: 400px; background: url('img/what_we_do.png') center/cover no-repeat; min-height: 500px; }
-        .wwd-text { flex: 1; min-width: 400px; background: var(--dark-blue); color: white; padding: 80px 60px; }
-        .wwd-text h2 { margin-bottom: 30px; font-size: 2rem; font-weight: 500; }
-        .wwd-text p { margin-bottom: 20px; font-size: 0.95rem; line-height: 1.8; color: #e0e0e0; }
+            /* VISION / MISSION */
+            .vision-mission {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 30px;
+                margin-top: 60px;
+            }
+            .vm-box {
+                flex: 1;
+                min-width: 300px;
+                padding: 50px 40px;
+                border-radius: 4px;
+            }
+            .vision-box {
+                background-color: var(--yellow);
+            }
+            .mission-box {
+                background-color: #f4f6f8;
+            }
+            .vm-box h2 {
+                font-size: 2.2rem;
+                margin-bottom: 25px;
+                color: #111;
+            }
+            .vm-box ul {
+                padding-left: 20px;
+                color: #222;
+            }
+            .vm-box li {
+                margin-bottom: 10px;
+                font-size: 1.05rem;
+                line-height: 1.8;
+            }
 
-        /* TEAM */
-        .team-section { background: white; }
-        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
-        .team-member { text-align: center; }
-        .team-member h3 { margin-bottom: 20px; font-size: 1.4rem; color: #111; }
-        .team-member p { font-size: 0.95rem; color: var(--text-grey); text-align: center; line-height: 1.8; }
+            /* CLIENT LOGOS */
+            .clients-section {
+                text-align: center;
+                padding: 40px 20px 80px 20px;
+            }
+            .clients-section h3 {
+                color: var(--green);
+                margin-bottom: 40px;
+                font-weight: 500;
+                font-size: 1.1rem;
+            }
+            .client-logos {
+                display: flex;
+                justify-content: center;
+                gap: 50px;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+            .client-logos img {
+                height: 70px;
+                object-fit: contain;
+            }
 
-        /* FOOTER */
-        footer { background: #000; color: white; padding: 80px 40px 30px 40px; }
-        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 50px; max-width: 1200px; margin: 0 auto; }
-        footer h3 { margin-bottom: 25px; font-size: 1.2rem; font-weight: 500; }
-        footer ul { list-style: none; }
-        footer ul li { margin-bottom: 12px; font-size: 0.9rem; }
-        footer ul li a { color: #aaa; text-decoration: none; transition: color 0.3s;}
-        footer ul li a:hover { color: white; }
-        
-        .social-icons { display: flex; gap: 10px; margin-bottom: 30px; }
-        .social-icons span { background: #333; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 0.8rem; cursor: pointer; color: white; }
-        .social-icons .twitter { background: #1da1f2; }
-        .social-icons .youtube { background: #ff0000; }
-        .social-icons .facebook { background: #1877f2; }
-        .social-icons .instagram { background: #c32aa3; }
-        .social-icons .linkedin { background: #0a66c2; }
+            /* PHILOSOPHY */
+            .philosophy-section {
+                background: var(--light-bg);
+                text-align: center;
+                padding: 80px 20px;
+            }
+            .philosophy-section h3 {
+                color: var(--green);
+                margin-bottom: 15px;
+                font-weight: 500;
+                font-size: 1.1rem;
+            }
+            .philosophy-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+                gap: 40px;
+                margin-top: 50px;
+                max-width: 1200px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .phil-card {
+                background: white;
+                padding: 50px;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+                border-radius: 4px;
+                text-align: center;
+                border-top: 3px solid transparent;
+            }
+            .phil-card .icon-img {
+                max-width: 80px;
+            }
+            .phil-card h3 {
+                color: #111;
+                margin-bottom: 20px;
+                font-size: 1.4rem;
+            }
+            .phil-card p {
+                color: var(--text-grey);
+                font-size: 0.95rem;
+            }
 
-        .contact-form { display: flex; flex-direction: column; gap: 15px; }
-        .form-label { font-size: 0.9rem; font-weight: bold; color: white;}
-        .req { color: red; }
-        .contact-form input, .contact-form textarea { padding: 12px; border: 1px solid #444; border-radius: 2px; width: 100%; background: white; color: black; font-family: inherit;}
-        .contact-form button { background: #222; color: #aaa; border: 1px solid #444; padding: 12px 20px; cursor: pointer; width: 100px; font-weight: bold; transition: 0.3s; margin-top: 5px;}
-        .contact-form button:hover { background: #444; color: white; }
-        
-        .copyright { text-align: left; margin-top: 80px; font-size: 0.85rem; color: #777; max-width: 1200px; margin-left: auto; margin-right: auto; padding-top: 20px; border-top: 1px solid #222; }
+            /* SERVICES GRID */
+            .services-section {
+                text-align: center;
+                background: white;
+            }
+            .services-section h3 {
+                color: var(--green);
+                margin-bottom: 15px;
+                font-weight: 500;
+                font-size: 1.1rem;
+            }
+            .services-section h2 {
+                font-size: 2rem;
+                color: #111;
+            }
+            .services-section > p {
+                margin-top: 20px;
+                color: var(--text-grey);
+                max-width: 800px;
+                margin-left: auto;
+                margin-right: auto;
+                font-size: 0.95rem;
+            }
 
-    </style>
-</head>
-<body>
+            .services-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 30px;
+                margin-top: 50px;
+            }
+            .service-item {
+                padding: 40px 20px;
+                background: white;
+                border-radius: 8px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+                transition: 0.3s;
+            }
+            .service-item:hover {
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+                transform: translateY(-5px);
+            }
+            .service-item p {
+                font-weight: 500;
+                color: #222;
+                font-size: 1.05rem;
+                margin-top: 10px;
+            }
 
-    <header>
-        <a href="#" class="logo">
-            <img src="img/cropped-icon-1.png" alt="Fapex Nigeria Limited">
-        </a>
-    </header>
+            /* WHAT WE DO (IMAGE + TEXT) */
+            .what-we-do {
+                display: flex;
+                flex-wrap: wrap;
+            }
+            .wwd-img {
+                flex: 1;
+                min-width: 400px;
+                background: url("img/what_we_do.png") center/cover no-repeat;
+                min-height: 500px;
+            }
+            .wwd-text {
+                flex: 1;
+                min-width: 400px;
+                background: var(--dark-blue);
+                color: white;
+                padding: 80px 60px;
+            }
+            .wwd-text h2 {
+                margin-bottom: 30px;
+                font-size: 2rem;
+                font-weight: 500;
+            }
+            .wwd-text p {
+                margin-bottom: 20px;
+                font-size: 0.95rem;
+                line-height: 1.8;
+                color: #e0e0e0;
+            }
 
-    <div class="hero">
-        <div class="hero-content">
-            <h1>Fapex Nigeria Limited</h1>
-            <p>Fapex Nigeria Limited is a General Contracting organization for goods and services. Our range of services covers conference organizing and management, printing, publishing and bookbinding, project management, capability development, curriculum/manual development, monitoring and evaluation services, policy development and advisory as well as organizational development services.</p>
-            <a href="#services" class="btn-blue">Find Out More</a>
+            /* TEAM */
+            .team-section {
+                background: white;
+            }
+            .team-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+                gap: 40px;
+            }
+            .team-member {
+                text-align: center;
+            }
+            .team-member h3 {
+                margin-bottom: 20px;
+                font-size: 1.4rem;
+                color: #111;
+            }
+            .team-member p {
+                font-size: 0.95rem;
+                color: var(--text-grey);
+                text-align: center;
+                line-height: 1.8;
+            }
+
+            /* FOOTER */
+            footer {
+                background: #000;
+                color: white;
+                padding: 80px 40px 30px 40px;
+            }
+            .footer-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 50px;
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+            footer h3 {
+                margin-bottom: 25px;
+                font-size: 1.2rem;
+                font-weight: 500;
+            }
+            footer ul {
+                list-style: none;
+            }
+            footer ul li {
+                margin-bottom: 12px;
+                font-size: 0.9rem;
+            }
+            footer ul li a {
+                color: #aaa;
+                text-decoration: none;
+                transition: color 0.3s;
+            }
+            footer ul li a:hover {
+                color: white;
+            }
+
+            .social-icons {
+                display: flex;
+                gap: 10px;
+                margin-bottom: 30px;
+            }
+            .social-icons span {
+                background: #333;
+                width: 30px;
+                height: 30px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                font-size: 0.8rem;
+                cursor: pointer;
+                color: white;
+            }
+            .social-icons .twitter {
+                background: #1da1f2;
+            }
+            .social-icons .youtube {
+                background: #ff0000;
+            }
+            .social-icons .facebook {
+                background: #1877f2;
+            }
+            .social-icons .instagram {
+                background: #c32aa3;
+            }
+            .social-icons .linkedin {
+                background: #0a66c2;
+            }
+
+            .contact-form {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+            }
+            .form-label {
+                font-size: 0.9rem;
+                font-weight: bold;
+                color: white;
+            }
+            .req {
+                color: red;
+            }
+            .contact-form input,
+            .contact-form textarea {
+                padding: 12px;
+                border: 1px solid #444;
+                border-radius: 2px;
+                width: 100%;
+                background: white;
+                color: black;
+                font-family: inherit;
+            }
+            .contact-form button {
+                background: #222;
+                color: #aaa;
+                border: 1px solid #444;
+                padding: 12px 20px;
+                cursor: pointer;
+                width: 100px;
+                font-weight: bold;
+                transition: 0.3s;
+                margin-top: 5px;
+            }
+            .contact-form button:hover {
+                background: #444;
+                color: white;
+            }
+
+            .copyright {
+                text-align: left;
+                margin-top: 80px;
+                font-size: 0.85rem;
+                color: #777;
+                max-width: 1200px;
+                margin-left: auto;
+                margin-right: auto;
+                padding-top: 20px;
+                border-top: 1px solid #222;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <a href="#" class="logo">
+                <img src="img/cropped-icon-1.png" alt="Fapex Nigeria Limited" />
+            </a>
+        </header>
+
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Fapex Nigeria Limited</h1>
+                <p>
+                    Fapex Nigeria Limited is a General Contracting organization
+                    for goods and services. Our range of services covers
+                    conference organizing and management, printing, publishing
+                    and bookbinding, project management, capability development,
+                    curriculum/manual development, monitoring and evaluation
+                    services, policy development and advisory as well as
+                    organizational development services.
+                </p>
+                <a href="#services" class="btn-blue">Find Out More</a>
+            </div>
         </div>
-    </div>
 
-    <div class="container">
-        <h2 class="section-title">We Create An Amazing Experience<br>For Your Business.</h2>
-        <div class="grid-4">
-            <div class="icon-card">
-                <img src="img/icon-database.png" alt="NGOs Icon" class="icon-img">
-                <h3>NGO's</h3>
-                <p>Fapex works with Non-Governmental organizations in managing projects and developing staff capacity.</p>
-            </div>
-            <div class="icon-card">
-                <img src="img/icon-file-alt.png" alt="Government Icon" class="icon-img">
-                <h3>Government MDA's</h3>
-                <p>At Fapex, government ministries, departments and agencies are not left behind. We work to develop capacity and manuals for training.</p>
-            </div>
-            <div class="icon-card">
-                <img src="img/icon-book.png" alt="CSO Icon" class="icon-img">
-                <h3>CSO groups</h3>
-                <p>We help civil society organizations develop monitoring and evaluation plans and policy advisory development.</p>
-            </div>
-            <div class="icon-card">
-                <img src="img/icon-globe.png" alt="Global Icon" class="icon-img">
-                <h3>National and Global organizations</h3>
-                <p>At Fapex, we also deal with national and global stakeholders, working together to strengthen capacity.</p>
-            </div>
-        </div>
-
-        <div class="vision-mission">
-            <div class="vm-box vision-box">
-                <h2>Our Vision</h2>
-                <ul>
-                    <li>Drive businesses with passion for profit and development</li>
-                </ul>
-            </div>
-            <div class="vm-box mission-box">
-                <h2>Our Mission</h2>
-                <ul>
-                    <li>To conduct general contracts of goods and services in a professional and excellent manner, build on client's satisfaction for exceptional business growth and development</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-
-    <div class="clients-section">
-        <h3>Our Clients.</h3>
-        <div class="client-logos">
-            <img src="img/britishcouncil_indigo_logo.jpeg" alt="British Council">
-            <img src="img/INEC.jpeg" alt="INEC">
-            <img src="img/logo.jpeg" alt="SCAI">
-            <img src="img/capacity_impact_logo.png" alt="CI Capacity">
-        </div>
-    </div>
-
-    <div class="philosophy-section">
-        <h3>Our Philosophy.</h3>
-        <h2 style="font-size: 2rem; color: #111;">Client Satisfaction and Business innovation for human development</h2>
-        <div class="philosophy-grid">
-            <div class="phil-card">
-                <img src="img/request.png" alt="Who we do business with" class="icon-img">
-                <h3>Who we do business with</h3>
-                <p>At FAPEX, we work with NGO's, government Ministries, Department and Agencies, local and community based organizations, national and international organizations and create opportunities, solutions and new experiences that impact on capacity, human growth and development.</p>
-            </div>
-            <div class="phil-card">
-                <img src="img/idea.png" alt="What we do" class="icon-img">
-                <h3>What we do</h3>
-                <p>At FAPEX, we engage with our clients professionally and put their interest in the front burner. Contract management is our call. As part of our track record, we have successfully delivered on contracts including the development of manuals and curriculum for training of security personnels, government officials, CSO's and other critical stakeholders</p>
-            </div>
-        </div>
-    </div>
-
-    <div class="services-section container" id="services">
-        <h3>Our Services.</h3>
-        <h2>General Contracts & Supplies</h2>
-        <p>At FAPEX, we solicit for and accept various kinds of contracts for the provision of services and supply of goods both locally and internationally.</p>
-        
-        <div class="services-grid">
-            <div class="service-item">
-                <img src="img/planning.png" alt="Conference Organizing & Management" class="icon-img">
-                <p>Conference Organizing & Management</p>
-            </div>
-            <div class="service-item">
-                <img src="img/printer.png" alt="Printing, Publishing & Book Binding" class="icon-img">
-                <p>Printing, Publishing & Book Binding</p>
-            </div>
-            <div class="service-item">
-                <img src="img/contract.png" alt="Project Management" class="icon-img">
-                <p>Project Management</p>
-            </div>
-            <div class="service-item">
-                <img src="img/capability.png" alt="Capability Development" class="icon-img">
-                <p>Capability Development</p>
-            </div>
-            <div class="service-item">
-                <img src="img/manual.png" alt="Curriculum/Manual Development" class="icon-img">
-                <p>Curriculum/Manual Development</p>
-            </div>
-            <div class="service-item">
-                <img src="img/performance.png" alt="Monitoring & Evaluation" class="icon-img">
-                <p>Monitoring & Evaluation</p>
-            </div>
-            <div class="service-item">
-                <img src="img/policy.png" alt="Policy Development" class="icon-img">
-                <p>Policy Development</p>
-            </div>
-            <div class="service-item">
-                <img src="img/advisory.png" alt="Policy Advisory" class="icon-img">
-                <p>Policy Advisory</p>
-            </div>
-            <div class="service-item">
-                <img src="img/organization_development.png" alt="Organizational Development" class="icon-img">
-                <p>Organizational Development</p>
-            </div>
-        </div>
-    </div>
-
-    <div class="what-we-do">
-        <div class="wwd-img"></div>
-        <div class="wwd-text">
-            <h2>What We Do.</h2>
-            <p>FAPEX Nigeria Limited is a General Contracting organization for goods and services. Our range of services covers conference organizing and management, printing, publishing and bookbinding, project management, capability development, curriculum/manual development, monitoring and evaluation services, policy development and advisory as well as organizational development services. FAPEX has competency to source and supply goods to support offices, homes, schools, humanitarian situations and emergency response.</p>
-            <p>We have over five years' experience with a team of dynamic and resourceful experts. FAPEX is established to deliver your goods and services professionally. Contract management is our call. As part of our track record, we have successfully delivered on contracts including the development of manuals and curriculums for training of security personnel, government officials, CSOs and other critical stakeholders. The organization has also previously supplied goods for various clients and have remained a dutiful vendor to its various clients.</p>
-        </div>
-    </div>
-
-    <div class="team-section container">
-        <h2 class="section-title">Meet the team</h2>
-        <div class="team-grid">
-            <div class="team-member">
-                <h3>Wasiu Fijabi</h3>
-                <p>Business expert in general contracting, supplies and services with more than two decades of astute business innovation and development including project management both in formal and informal sectors, local and international procurement of goods and services, rural engagements and mobilization for global networking and business, He is strong in editing for documentation, information generation, management, printing, design, and publication. He is an experienced administrator of repute. He is a graduate of the English Literature with various other professional qualifications in business and printing.</p>
-            </div>
-            <div class="team-member">
-                <h3>Adijat Adebayo</h3>
-                <p>Adijat Adebayo is a resounding expert in business analysis with expertise in general supply of goods and services with more than 10 years experience of servicing various clients across board. She also has very strong background in tools development for use in different contexts including for individual and organizational growth and development. She is versatile with easy adaptation to situations requiring urgent interventions and solutions.</p>
-            </div>
-            <div class="team-member">
-                <h3>Mufuliat Fijabi</h3>
-                <p>Mufuliat Fijabi is an international Gender and Development specialist with more than two decades of activism and expertise including module and manual development for various themes including sexual and gender based violence and leadership; project management, training management, policy development and advisory, research and development dissemination for advocacy and policy evolvement, monitoring and evaluation consultant, gender and election, development. She holds two master's degree in public policy and Management and English Language with an MPhil in Gender studies.</p>
-            </div>
-        </div>
-    </div>
-
-    <footer>
-        <div class="footer-grid">
-            <div>
-                <h3>Navigate.</h3>
-                <ul>
-                    <li><a href="#">Home</a></li>
-                    <li><a href="#">About Us</a></li>
-                    <li><a href="#">Who we work with</a></li>
-                    <li><a href="#">Our Philosophy</a></li>
-                </ul>
-            </div>
-            <div>
-                <h3>Services.</h3>
-                <ul>
-                    <li><a href="#">Conference Organizing & Management</a></li>
-                    <li><a href="#">Printing, Publishing & Book Binding</a></li>
-                    <li><a href="#">Project Management</a></li>
-                    <li><a href="#">Capability Development</a></li>
-                    <li><a href="#">Curriculum/Manual Development</a></li>
-                    <li><a href="#">Monitoring & Evaluation</a></li>
-                    <li><a href="#">Policy Development & Advisory</a></li>
-                    <li><a href="#">Organizational Development</a></li>
-                </ul>
-            </div>
-            <div>
-                <h3>Connect with Us</h3>
-                <p style="font-size:0.9rem; margin-bottom: 15px; color:#aaa;">Follow us on social media and get our latest news & updates.</p>
-                <div class="social-icons">
-                    <span class="twitter">t</span>
-                    <span class="youtube">y</span>
-                    <span class="facebook">f</span>
-                    <span class="instagram">i</span>
-                    <span class="linkedin">in</span>
+        <div class="container">
+            <h2 class="section-title">
+                We Create An Amazing Experience<br />For Your Business.
+            </h2>
+            <div class="grid-4">
+                <div class="icon-card">
+                    <img
+                        src="img/icon-database.png"
+                        alt="NGOs Icon"
+                        class="icon-img"
+                    />
+                    <h3>NGO's</h3>
+                    <p>
+                        Fapex works with Non-Governmental organizations in
+                        managing projects and developing staff capacity.
+                    </p>
                 </div>
-                
-                <h3 style="margin-top: 30px; margin-bottom: 5px;">Contact Me</h3>
-                <p style="font-size:0.85rem; margin-bottom: 15px; color:#aaa;">Fields marked with an <span class="req">*</span> are required</p>
-                
-            <!--    <form class="contact-form" onsubmit="event.preventDefault(); alert('Form logic successfully intercepted.');">
+                <div class="icon-card">
+                    <img
+                        src="img/icon-file-alt.png"
+                        alt="Government Icon"
+                        class="icon-img"
+                    />
+                    <h3>Government MDA's</h3>
+                    <p>
+                        At Fapex, government ministries, departments and
+                        agencies are not left behind. We work to develop
+                        capacity and manuals for training.
+                    </p>
+                </div>
+                <div class="icon-card">
+                    <img
+                        src="img/icon-book.png"
+                        alt="CSO Icon"
+                        class="icon-img"
+                    />
+                    <h3>CSO groups</h3>
+                    <p>
+                        We help civil society organizations develop monitoring
+                        and evaluation plans and policy advisory development.
+                    </p>
+                </div>
+                <div class="icon-card">
+                    <img
+                        src="img/icon-globe.png"
+                        alt="Global Icon"
+                        class="icon-img"
+                    />
+                    <h3>National and Global organizations</h3>
+                    <p>
+                        At Fapex, we also deal with national and global
+                        stakeholders, working together to strengthen capacity.
+                    </p>
+                </div>
+            </div>
+
+            <div class="vision-mission">
+                <div class="vm-box vision-box">
+                    <h2>Our Vision</h2>
+                    <ul>
+                        <li>
+                            Drive businesses with passion for profit and
+                            development
+                        </li>
+                    </ul>
+                </div>
+                <div class="vm-box mission-box">
+                    <h2>Our Mission</h2>
+                    <ul>
+                        <li>
+                            To conduct general contracts of goods and services
+                            in a professional and excellent manner, build on
+                            client's satisfaction for exceptional business
+                            growth and development
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="clients-section">
+            <h3>Our Clients.</h3>
+            <div class="client-logos">
+                <img
+                    src="img/britishcouncil_indigo_logo.jpeg"
+                    alt="British Council"
+                />
+                <img src="img/INEC.jpeg" alt="INEC" />
+                <img src="img/logo.jpeg" alt="SCAI" />
+                <img src="img/capacity_impact_logo.png" alt="CI Capacity" />
+            </div>
+        </div>
+
+        <div class="philosophy-section">
+            <h3>Our Philosophy.</h3>
+            <h2 style="font-size: 2rem; color: #111">
+                Client Satisfaction and Business innovation for human
+                development
+            </h2>
+            <div class="philosophy-grid">
+                <div class="phil-card">
+                    <img
+                        src="img/request.png"
+                        alt="Who we do business with"
+                        class="icon-img"
+                    />
+                    <h3>Who we do business with</h3>
+                    <p>
+                        At FAPEX, we work with NGO's, government Ministries,
+                        Department and Agencies, local and community based
+                        organizations, national and international organizations
+                        and create opportunities, solutions and new experiences
+                        that impact on capacity, human growth and development.
+                    </p>
+                </div>
+                <div class="phil-card">
+                    <img src="img/idea.png" alt="What we do" class="icon-img" />
+                    <h3>What we do</h3>
+                    <p>
+                        At FAPEX, we engage with our clients professionally and
+                        put their interest in the front burner. Contract
+                        management is our call. As part of our track record, we
+                        have successfully delivered on contracts including the
+                        development of manuals and curriculum for training of
+                        security personnels, government officials, CSO's and
+                        other critical stakeholders
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="services-section container" id="services">
+            <h3>Our Services.</h3>
+            <h2>General Contracts & Supplies</h2>
+            <p>
+                At FAPEX, we solicit for and accept various kinds of contracts
+                for the provision of services and supply of goods both locally
+                and internationally.
+            </p>
+
+            <div class="services-grid">
+                <div class="service-item">
+                    <img
+                        src="img/planning.png"
+                        alt="Conference Organizing & Management"
+                        class="icon-img"
+                    />
+                    <p>Conference Organizing & Management</p>
+                </div>
+                <div class="service-item">
+                    <img
+                        src="img/printer.png"
+                        alt="Printing, Publishing & Book Binding"
+                        class="icon-img"
+                    />
+                    <p>Printing, Publishing & Book Binding</p>
+                </div>
+                <div class="service-item">
+                    <img
+                        src="img/contract.png"
+                        alt="Project Management"
+                        class="icon-img"
+                    />
+                    <p>Project Management</p>
+                </div>
+                <div class="service-item">
+                    <img
+                        src="img/capability.png"
+                        alt="Capability Development"
+                        class="icon-img"
+                    />
+                    <p>Capability Development</p>
+                </div>
+                <div class="service-item">
+                    <img
+                        src="img/manual.png"
+                        alt="Curriculum/Manual Development"
+                        class="icon-img"
+                    />
+                    <p>Curriculum/Manual Development</p>
+                </div>
+                <div class="service-item">
+                    <img
+                        src="img/performance.png"
+                        alt="Monitoring & Evaluation"
+                        class="icon-img"
+                    />
+                    <p>Monitoring & Evaluation</p>
+                </div>
+                <div class="service-item">
+                    <img
+                        src="img/policy.png"
+                        alt="Policy Development"
+                        class="icon-img"
+                    />
+                    <p>Policy Development</p>
+                </div>
+                <div class="service-item">
+                    <img
+                        src="img/advisory.png"
+                        alt="Policy Advisory"
+                        class="icon-img"
+                    />
+                    <p>Policy Advisory</p>
+                </div>
+                <div class="service-item">
+                    <img
+                        src="img/organization_development.png"
+                        alt="Organizational Development"
+                        class="icon-img"
+                    />
+                    <p>Organizational Development</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="what-we-do">
+            <div class="wwd-img"></div>
+            <div class="wwd-text">
+                <h2>What We Do.</h2>
+                <p>
+                    FAPEX Nigeria Limited is a General Contracting organization
+                    for goods and services. Our range of services covers
+                    conference organizing and management, printing, publishing
+                    and bookbinding, project management, capability development,
+                    curriculum/manual development, monitoring and evaluation
+                    services, policy development and advisory as well as
+                    organizational development services. FAPEX has competency to
+                    source and supply goods to support offices, homes, schools,
+                    humanitarian situations and emergency response.
+                </p>
+                <p>
+                    We have over five years' experience with a team of dynamic
+                    and resourceful experts. FAPEX is established to deliver
+                    your goods and services professionally. Contract management
+                    is our call. As part of our track record, we have
+                    successfully delivered on contracts including the
+                    development of manuals and curriculums for training of
+                    security personnel, government officials, CSOs and other
+                    critical stakeholders. The organization has also previously
+                    supplied goods for various clients and have remained a
+                    dutiful vendor to its various clients.
+                </p>
+            </div>
+        </div>
+
+        <div class="team-section container">
+            <h2 class="section-title">Meet the team</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <h3>Wasiu Fijabi</h3>
+                    <p>
+                        Business expert in general contracting, supplies and
+                        services with more than two decades of astute business
+                        innovation and development including project management
+                        both in formal and informal sectors, local and
+                        international procurement of goods and services, rural
+                        engagements and mobilization for global networking and
+                        business, He is strong in editing for documentation,
+                        information generation, management, printing, design,
+                        and publication. He is an experienced administrator of
+                        repute. He is a graduate of the English Literature with
+                        various other professional qualifications in business
+                        and printing.
+                    </p>
+                </div>
+                <div class="team-member">
+                    <h3>Adijat Adebayo</h3>
+                    <p>
+                        Adijat Adebayo is a resounding expert in business
+                        analysis with expertise in general supply of goods and
+                        services with more than 10 years experience of servicing
+                        various clients across board. She also has very strong
+                        background in tools development for use in different
+                        contexts including for individual and organizational
+                        growth and development. She is versatile with easy
+                        adaptation to situations requiring urgent interventions
+                        and solutions.
+                    </p>
+                </div>
+                <div class="team-member">
+                    <h3>Mufuliat Fijabi</h3>
+                    <p>
+                        Mufuliat Fijabi is an international Gender and
+                        Development specialist with more than two decades of
+                        activism and expertise including module and manual
+                        development for various themes including sexual and
+                        gender based violence and leadership; project
+                        management, training management, policy development and
+                        advisory, research and development dissemination for
+                        advocacy and policy evolvement, monitoring and
+                        evaluation consultant, gender and election, development.
+                        She holds two master's degree in public policy and
+                        Management and English Language with an MPhil in Gender
+                        studies.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-grid">
+                <div>
+                    <h3>Navigate.</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Who we work with</a></li>
+                        <li><a href="#">Our Philosophy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Services.</h3>
+                    <ul>
+                        <li>
+                            <a href="#">Conference Organizing & Management</a>
+                        </li>
+                        <li>
+                            <a href="#">Printing, Publishing & Book Binding</a>
+                        </li>
+                        <li><a href="#">Project Management</a></li>
+                        <li><a href="#">Capability Development</a></li>
+                        <li><a href="#">Curriculum/Manual Development</a></li>
+                        <li><a href="#">Monitoring & Evaluation</a></li>
+                        <li><a href="#">Policy Development & Advisory</a></li>
+                        <li><a href="#">Organizational Development</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Connect with Us</h3>
+                    <p
+                        style="
+                            font-size: 0.9rem;
+                            margin-bottom: 15px;
+                            color: #aaa;
+                        "
+                    >
+                        Follow us on social media and get our latest news &
+                        updates.
+                    </p>
+                    <div class="social-icons">
+                        <span class="twitter">t</span>
+                        <span class="youtube">y</span>
+                        <span class="facebook">f</span>
+                        <span class="instagram">i</span>
+                        <span class="linkedin">in</span>
+                    </div>
+
+                    <!--<h3 style="margin-top: 30px; margin-bottom: 5px;">Contact Me</h3>
+                <p style="font-size:0.85rem; margin-bottom: 15px; color:#aaa;">Fields marked with an <span class="req">*</span> are required</p>-->
+
+                    <!--    <form class="contact-form" onsubmit="event.preventDefault(); alert('Form logic successfully intercepted.');">
                     <label class="form-label">Name <span class="req">*</span></label>
                     <input type="text" required>
-                    
+
                     <label class="form-label">Email <span class="req">*</span></label>
                     <input type="email" required>
-                    
+
                     <label class="form-label">Message <span class="req">*</span></label>
                     <textarea rows="5" required></textarea>
-                    
+
                     <button type="submit">Submit</button>
                 </form>-->
+                </div>
             </div>
-        </div>
-        <div class="copyright">
-            <p>Copyright © 2026 FapexNigeria.com</p>
-        </div>
-    </footer>
-
-</body>
+            <div class="copyright">
+                <p>Copyright © 2026 FapexNigeria.com</p>
+            </div>
+        </footer>
+    </body>
 </html>
